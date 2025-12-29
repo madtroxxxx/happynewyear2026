@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year, My Love!</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="https://i.ibb.co/L95H645/cat-happy.png" type="image/png">
+</head>
+<body class="bg-gradient-to-br from-purple-400 via-pink-500 to-red-500 min-h-screen flex flex-col items-center justify-center text-white font-montserrat p-4 relative overflow-hidden homepage-bg">
+
+    <div id="fireworks-container" class="fireworks-container pointer-events-none"></div>
+
+    <main class="text-center z-10 p-6 bg-white bg-opacity-10 rounded-xl shadow-2xl backdrop-filter backdrop-blur-sm max-w-2xl w-full animate-fade-in transform translate-y-0 opacity-100 transition-all duration-700 ease-in-out">
+        <h1 class="text-5xl md:text-7xl font-great-vibes mb-8 text-shadow-lg leading-tight">Happy New Year, My Love!</h1>
+        
+        <p id="countdown-text" class="text-3xl md:text-5xl font-bold mb-8 text-shadow-md tracking-wide"></p>
+        
+        <div id="new-year-message" class="hidden flex flex-col items-center justify-center transition-opacity duration-1000 ease-in-out">
+            <h2 class="text-4xl md:text-6xl font-great-vibes text-yellow-300 mb-8 animate-pulse">It's 2026! Happy New Year!</h2>
+            <img src="https://i.ibb.co/L95H645/cat-happy.png" alt="Happy Cat" class="w-40 h-40 md:w-56 md:h-56 object-cover rounded-full shadow-lg border-4 border-yellow-300 transform scale-100 hover:scale-105 transition-transform duration-300 ease-in-out animate-cat-float mb-8">
+            <button id="next-button" class="mt-8 px-8 py-4 bg-gradient-to-r from-pink-500 to-red-600 text-white text-xl font-bold rounded-full shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 ease-in-out focus:outline-none focus:ring-4 focus:ring-pink-300 animate-bounce-slow">
+                Next Adventure! 💕
+            </button>
+        </div>
+    </main>
+
+    <audio id="background-music" loop>
+        <source src="assets/romantic_bg_music.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,252 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;700&display=swap');
+
+/* Base Tailwind CSS setup for custom styles */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom Fonts */
+.font-great-vibes {
+    font-family: 'Great Vibes', cursive;
+}
+.font-montserrat {
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* General Body Styles and Backgrounds */
+body {
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    transition: background-image 1s ease-in-out;
+}
+
+.homepage-bg {
+    background-image: url('assets/romantic_bg1.jpg'); /* Placeholder image */
+}
+.cat-page-bg {
+    background-image: url('assets/romantic_bg2.jpg'); /* Placeholder image */
+}
+.proposal-page-bg {
+    background-image: url('assets/romantic_bg3.jpg'); /* Placeholder image */
+}
+.success-page-bg {
+    background-image: url('assets/romantic_bg4.jpg'); /* Placeholder image */
+}
+
+/* Text Shadow for better readability on backgrounds */
+.text-shadow-lg {
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.4);
+}
+.text-shadow-md {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+.text-shadow-sm {
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Animations */
+@keyframes fade-in {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+    animation: fade-in 1s ease-out forwards;
+}
+
+@keyframes bounce-slow {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+.animate-bounce-slow {
+    animation: bounce-slow 2s infinite ease-in-out;
+}
+
+@keyframes pulse-slow {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+.animate-pulse-slow {
+    animation: pulse-slow 3s infinite ease-in-out;
+}
+
+@keyframes cat-float {
+    0%, 100% { transform: translateY(0); }
+    25% { transform: translateY(-5px) rotate(2deg); }
+    75% { transform: translateY(5px) rotate(-2deg); }
+}
+.animate-cat-float {
+    animation: cat-float 4s infinite ease-in-out;
+}
+
+@keyframes cat-float-big {
+    0%, 100% { transform: translateY(0) scale(1.0); }
+    25% { transform: translateY(-8px) scale(1.02) rotate(3deg); }
+    75% { transform: translateY(8px) scale(1.02) rotate(-3deg); }
+}
+.animate-cat-float-big {
+    animation: cat-float-big 5s infinite ease-in-out;
+}
+
+@keyframes cat-bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+.animate-cat-bounce {
+    animation: cat-bounce 1.5s infinite ease-in-out;
+}
+
+@keyframes cat-talk {
+    0%, 100% { opacity: 0; transform: translate(-50%, 0) scaleY(0.5); }
+    25% { opacity: 1; transform: translate(-50%, -5px) scaleY(1); }
+    75% { opacity: 1; transform: translate(-50%, 0) scaleY(0.8); }
+}
+.animate-cat-talk {
+    animation: cat-talk 0.5s infinite alternate;
+}
+.cat-mouth {
+    animation-play-state: paused; /* Start paused, play with JS */
+}
+
+@keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-up {
+    animation: fade-in-up 1s ease-out forwards;
+}
+
+@keyframes scale-in {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+.animate-scale-in {
+    animation: scale-in 1s ease-out forwards;
+}
+
+/* Fireworks Container */
+.fireworks-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 5; /* Above background, below content */
+}
+
+/* Individual Firework Particle */
+.firework {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background-color: white;
+    border-radius: 50%;
+    opacity: 0;
+    animation: firework-explode 1.5s ease-out forwards;
+}
+
+@keyframes firework-explode {
+    0% {
+        opacity: 1;
+        transform: scale(0.2);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(2);
+        filter: blur(5px);
+    }
+}
+
+/* Heart Explosion */
+.heart-explosion {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 20;
+}
+
+.heart {
+    position: absolute;
+    background-color: rgb(255, 69, 110); /* Pink */
+    width: 20px;
+    height: 20px;
+    opacity: 0;
+    transform: rotate(-45deg);
+    animation: explode-heart 1.5s ease-out forwards;
+}
+
+.heart:before,
+.heart:after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-color: inherit;
+    border-radius: 50%;
+}
+
+.heart:before {
+    top: -10px;
+    left: 0;
+}
+
+.heart:after {
+    left: 10px;
+    top: 0;
+}
+
+@keyframes explode-heart {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.5) rotate(-45deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--dx), var(--dy)) scale(2) rotate(-45deg);
+    }
+}
+
+/* Firecracker video specific styles for success page */
+#firecracker-video-container {
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+#firecracker-video-container.active {
+    opacity: 1;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .text-5xl { font-size: 3rem; /* 48px */ }
+    .text-7xl { font-size: 4rem; /* 64px */ }
+    .text-3xl { font-size: 1.875rem; /* 30px */ }
+    .text-5xl { font-size: 2.5rem; /* 40px */ }
+    .text-4xl { font-size: 2.25rem; /* 36px */ }
+    .text-6xl { font-size: 3.5rem; /* 56px */ }
+    .text-2xl { font-size: 1.5rem; /* 24px */ }
+    .text-xl { font-size: 1.25rem; /* 20px */ }
+    .w-40, .h-40 { width: 10rem; height: 10rem; }
+    .w-56, .h-56 { width: 14rem; height: 14rem; }
+    .px-8 { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+}
+
+@media (max-width: 480px) {
+    .text-5xl { font-size: 2.5rem; /* 40px */ }
+    .text-7xl { font-size: 3.5rem; /* 56px */ }
+    .text-3xl { font-size: 1.5rem; /* 24px */ }
+    .text-5xl { font-size: 2rem; /* 32px */ }
+    .text-4xl { font-size: 2rem; /* 32px */ }
+    .text-6xl { font-size: 3rem; /* 48px */ }
+    .text-2xl { font-size: 1.25rem; /* 20px */ }
+    .text-xl { font-size: 1rem; /* 16px */ }
+    .w-40, .h-40 { width: 8rem; height: 8rem; }
+    .w-56, .h-56 { width: 12rem; height: 12rem; }
+    .px-8 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .py-4 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+}
